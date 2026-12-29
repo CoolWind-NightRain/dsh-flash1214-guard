@@ -1,0 +1,69 @@
+{
+  "name": "dsh-flash1214-guard",
+  "version": "1.0.0",
+  "description": "DeepSeek-V4.1-Flash-1214 (and 1241 label variant) opening-collapse guard for DeepSeek Harness: >=270-token neutral system prompt padding, pre-yield corruption retry, optional agent pre-irreversible self-check, and non-destructive layer-15 subspace projection patching tools.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "runtime-patch",
+    "scripts/e2e-headless.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "LICENSE.upstream",
+    "NOTICE.md"
+  ],
+  "bin": {
+    "dsh-flash1214-patch": "runtime-patch/patch_cli.mjs"
+  },
+  "engines": {
+    "node": ">=22.15.0",
+    "dsh": ">=0.2.0-rc.0 <0.5.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.0 <5.0.0",
+    "@deepseek-ai/schemastery": "*",
+    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.0 <0.5.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.0 <0.5.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-llm": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "pack:check": "npm pack --dry-run"
+  },
+  "license": "MIT"
+}
